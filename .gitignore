@@ -2,3 +2,9 @@ node_modules/
 dist/
 .claude/
 *.tsbuildinfo
+tienda-mascotas/
+mi-primer-proyecto/
+hit.txt
+backup.txt
+2026-*.txt
+CLAUDE.md
