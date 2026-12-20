@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Primer Pets, artículos para mascotas</title>
+<meta name="description" content="Artículos para mascotas: alimento, juguetes, descanso y accesorios para perros, gatos, aves, peces y roedores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#catalogo">Ir al catálogo</a>
+
+<header class="top band">
+  <a class="logo" href="#inicio">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" rx="8" ry="7"/><circle cx="5.5" cy="14" r="3.5"/><circle cx="12" cy="7.5" r="3.8"/><circle cx="20" cy="7.5" r="3.8"/><circle cx="26.5" cy="14" r="3.5"/></svg>
+    Mi Primer Pets
+  </a>
+  <nav aria-label="Principal">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#envios">Envíos</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button id="open-cart" class="btn dark" type="button">Carrito <span id="cart-count" class="count">0</span></button>
+</header>
+
+<main>
+<section class="hero band" id="inicio">
+  <div class="hero-text">
+    <h1>Todo lo básico para tu primera mascota</h1>
+    <p>Elige quién llega a casa y mira qué necesita desde el primer día.</p>
+    <div id="pets" class="pets" role="group" aria-label="Elige tu mascota"></div>
+  </div>
+  <div class="kit" aria-live="polite">
+    <h2 id="kit-title"></h2>
+    <ul id="kit-items" class="kit-items"></ul>
+    <p id="kit-note" class="kit-note" hidden></p>
+    <div class="kit-foot">
+      <div><span>Total del kit</span><strong id="kit-total"></strong></div>
+      <button id="add-kit" class="btn dark" type="button">Agregar el kit al carrito</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="catalogo">
+  <h2>Catálogo</h2>
+  <div id="animals" class="chips" role="group" aria-label="Filtrar por mascota"></div>
+  <div class="tools">
+    <label class="grow">Buscar<input id="q" type="search" placeholder="Pelota, arena, cama…" autocomplete="off"></label>
+    <label>Tipo<select id="type"></select></label>
+    <label>Ordenar<select id="sort">
+      <option value="">Destacados</option>
+      <option value="asc">Precio: menor a mayor</option>
+      <option value="desc">Precio: mayor a menor</option>
+      <option value="name">Nombre</option>
+    </select></label>
+    <button id="only-favs" class="btn line" type="button" aria-pressed="false">Solo favoritos</button>
+  </div>
+  <p id="result" aria-live="polite"></p>
+  <div id="grid" class="grid"></div>
+  <div id="none" class="none" hidden>
+    <p>No hay productos con esos filtros.</p>
+    <button id="reset" class="btn dark" type="button">Quitar filtros</button>
+  </div>
+</section>
+
+<section class="band dark-band" id="envios">
+  <h2>Cómo llega tu pedido</h2>
+  <ol class="steps">
+    <li><span class="n" aria-hidden="true">1</span><h3>Arma tu carrito</h3><p>Tus productos se guardan en este navegador, aunque cierres la página.</p></li>
+    <li><span class="n" aria-hidden="true">2</span><h3>Elige la entrega</h3><p>A domicilio por <b data-ship></b>, gratis desde <b data-free></b>. Recoger en tienda no tiene costo.</p></li>
+    <li><span class="n" aria-hidden="true">3</span><h3>Paga al recibir</h3><p>Pagas cuando tienes el pedido en tus manos.</p></li>
+  </ol>
+</section>
+
+<section class="band split" id="preguntas">
+  <h2>Preguntas frecuentes</h2>
+  <div>
+    <details open><summary>¿Cómo cambio el alimento de mi mascota?</summary><p>Poco a poco, en unos 7 a 10 días: mezcla una parte creciente del alimento nuevo con el anterior. Si tiene una condición médica, consulta antes con su veterinario.</p></details>
+    <details><summary>¿Qué talla de collar necesito?</summary><p>Mide el contorno del cuello con una cinta métrica. Entre el collar y el cuello deben caber dos dedos.</p></details>
+    <details><summary>¿Puedo cambiar cantidades después de agregar un producto?</summary><p>Sí. Abre el carrito y usa los botones de más y menos, o quita el producto por completo.</p></details>
+    <details><summary>¿Venden animales?</summary><p>No. Vendemos solo artículos para su cuidado.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="contacto">
+  <div><strong class="logo">Mi Primer Pets</strong><p>Artículos para el cuidado de tu mascota.</p></div>
+  <div><h3>Visítanos</h3><p>Av. Principal 123<br>Lunes a sábado, 9:00 a 19:00</p></div>
+  <div><h3>Escríbenos</h3><p><a href="mailto:hola@example.com">hola@example.com</a><br><a href="tel:+15555550123">555 555 0123</a></p></div>
+  <p class="note">Tienda de demostración: los productos, precios y datos de contacto son de ejemplo.</p>
+</footer>
+
+<dialog id="cart" class="drawer" aria-labelledby="cart-title">
+  <div class="dhead"><h2 id="cart-title">Tu carrito</h2><button class="x" type="button" data-close aria-label="Cerrar carrito">×</button></div>
+  <div id="cart-items"></div>
+  <div id="cart-foot"></div>
+</dialog>
+
+<dialog id="detail" aria-labelledby="detail-title"><div id="detail-body"></div></dialog>
+
+<dialog id="checkout" aria-labelledby="checkout-title">
+  <div class="dhead"><h2 id="checkout-title">Finalizar pedido</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <form id="order">
+    <label>Nombre completo<input id="name" name="name" required pattern=".*\S.*" title="Escribe tu nombre" autocomplete="name"></label>
+    <label>Teléfono<input id="phone" name="phone" type="tel" required pattern="[0-9+ \(\)\-]{7,20}" title="Entre 7 y 20 caracteres: números, espacios, +, - o paréntesis" autocomplete="tel"></label>
+    <fieldset><legend>Entrega</legend>
+      <label class="radio"><input type="radio" name="way" value="home" checked>A domicilio</label>
+      <label class="radio"><input type="radio" name="way" value="store">Recoger en tienda</label>
+    </fieldset>
+    <label id="address-row">Dirección<input id="address" name="address" required pattern=".*\S.*" title="Escribe tu dirección" autocomplete="street-address"></label>
+    <div id="order-sum"></div>
+    <button class="btn pet wide" type="submit">Confirmar pedido</button>
+  </form>
+  <div id="done" hidden>
+    <p id="done-text"></p>
+    <p>Esta es una tienda de demostración: el pedido no se ha enviado a nadie.</p>
+    <button class="btn dark wide" type="button" data-close>Seguir comprando</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="js/products.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
